@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>קופת ערב קאש</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="קופה" />
+<meta name="theme-color" content="#07100d" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='35%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23145a3c'/%3E%3Cstop offset='1' stop-color='%23061410'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='84' r='52' fill='%23e8c37a'/%3E%3Ccircle cx='90' cy='84' r='52' fill='none' stroke='%23fff' stroke-width='9' stroke-dasharray='16 24.8'/%3E%3Ccircle cx='90' cy='84' r='36' fill='%230c2a1e'/%3E%3Ctext x='90' y='101' font-size='46' text-anchor='middle' fill='%23e8c37a' font-family='sans-serif' font-weight='bold'%3E%E2%82%AA%3C/text%3E%3Ctext x='90' y='162' font-size='24' font-weight='bold' text-anchor='middle' fill='%23f1f5f9' font-family='sans-serif' letter-spacing='3'%3ECASH%3C/text%3E%3C/svg%3E" />
+<style>
+:root{
+  --bg:#07100d;--bg2:#0b1813;--card:#0f1f19;--card2:#132a21;--line:rgba(232,195,122,.10);--line2:rgba(255,255,255,.07);
+  --t:#f3f5f2;--m:#8fa39a;--m2:#5f7369;
+  --gold:#e8c37a;--gold2:#c9a052;--g:#3ddc97;--r:#ff6b81;--sky:#5cc8ff;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--t);min-height:100dvh;
+  background:radial-gradient(140% 70% at 50% -10%,#123b2a 0%,rgba(7,16,13,0) 60%),var(--bg);
+  padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom));display:flex;justify-content:center;font-variant-numeric:tabular-nums}
+.app{width:100%;max-width:460px;padding:0 14px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;margin:0 -14px 12px;padding:12px 16px 12px;background:rgba(7,16,13,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:.2px}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px var(--bg2),inset 0 0 0 5px var(--gold);display:inline-block}
+.date{font-size:12px;color:var(--m);background:var(--card);border:1px solid var(--line2);padding:4px 10px;border-radius:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:8px 10px}
+.stat span{display:block;font-size:11px;color:var(--m);margin-bottom:2px}
+.stat b{font-size:19px;font-weight:800}
+.stat.hl{background:linear-gradient(135deg,rgba(232,195,122,.16),rgba(232,195,122,.04));border-color:rgba(232,195,122,.28)}
+.stat.hl b{color:var(--gold)}
+.stat b.pos{color:var(--g)}.stat b.neg{color:var(--r)}
+
+/* basics */
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px}
+.sec h2{font-size:13px;color:var(--m);font-weight:600;letter-spacing:.3px}
+.sec a{font-size:13px;color:var(--sky);cursor:pointer}
+h3{font-size:16px;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1;min-width:0}
+input,textarea{background:var(--bg2);border:1px solid var(--line2);color:var(--t);border-radius:12px;padding:12px;font-size:16px;width:100%;font-family:inherit}
+textarea{min-height:110px;font-size:13px;direction:ltr}
+input:focus,textarea:focus{outline:none;border-color:var(--gold2)}
+button{font-family:inherit;font-size:15px;border:none;border-radius:12px;padding:12px 14px;background:var(--card2);color:var(--t);font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .08s}
+button:active{transform:scale(.96)}
+.pri{background:var(--g);color:#04281a}
+.gold{background:linear-gradient(180deg,#f0d08f,#d9ad5c);color:#2b1d04}
+.wa{background:#25d366;color:#05301a}
+.ghost{background:transparent;border:1px solid var(--line2);color:var(--t)}
+.dang{background:rgba(255,107,129,.12);color:var(--r)}
+.full{width:100%}
+.btns{display:flex;gap:8px;margin-top:10px}.btns>*{flex:1}
+.pos{color:var(--g)}.neg{color:var(--r)}.mut{color:var(--m)}
+.hint{font-size:12px;color:var(--m);line-height:1.6}
+.hide{display:none!important}
+
+/* avatars */
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#0a0a0a;position:relative}
+.av::after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px dashed rgba(255,255,255,.55)}
+
+/* add player */
+.add{display:flex;gap:8px}
+.regs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.reg{background:var(--bg2);border:1px solid var(--line2);border-radius:20px;padding:7px 12px;font-size:14px;font-weight:600;color:var(--t)}
+.reg::before{content:"+ ";color:var(--g)}
+
+/* player rows */
+.list{background:var(--card);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden}
+.pl{padding:12px 12px;border-bottom:1px solid var(--line2)}
+.pl:last-child{border:none}
+.pl-name{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-meta{font-size:12px;color:var(--m);margin-top:2px}
+.tot{font-size:17px;font-weight:800;color:var(--gold);min-width:58px;text-align:center}
+.buy{min-width:66px;padding:11px 10px;font-size:16px;background:var(--g);color:#04281a;border-radius:12px}
+.more{width:40px;padding:11px 0;font-size:18px;line-height:1;background:var(--card2)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 48px 0 0}
+.chip{background:rgba(92,200,255,.10);color:var(--sky);border-radius:20px;padding:3px 9px;font-size:12px;cursor:pointer}
+.chip.cash{background:rgba(232,195,122,.13);color:var(--gold)}
+.empty{text-align:center;padding:26px 16px}
+.empty .big{font-size:40px;margin-bottom:6px}
+
+/* close */
+.orow{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.orow:last-child{border:none}
+.orow input{width:92px;text-align:center;padding:10px}
+.orow .net{min-width:60px;text-align:left;font-weight:800;font-size:14px}
+.zero{padding:10px 11px;font-size:13px;background:var(--bg2);border:1px solid var(--line2);color:var(--m)}
+.missing{border-color:rgba(255,107,129,.45)}
+.banner{border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:700;line-height:1.55}
+.banner small{display:block;font-weight:400;font-size:13px;margin-top:2px;opacity:.9}
+.banner.ok{background:rgba(61,220,151,.10);border:1px solid rgba(61,220,151,.35);color:var(--g)}
+.banner.bad{background:rgba(255,107,129,.10);border:1px solid rgba(255,107,129,.4);color:var(--r)}
+.banner.wait{background:var(--card);border:1px solid var(--line2);color:var(--m)}
+.seg{display:flex;background:var(--bg2);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;background:none;font-size:13px;padding:9px 4px;color:var(--m)}
+.seg button.on{background:var(--card2);color:var(--t);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+
+/* results */
+.res{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.res:last-child{border:none}
+.res .n{font-weight:800;font-size:16px;min-width:76px;text-align:left}
+.res .sub{font-size:12px;color:var(--m)}
+.medal{font-size:16px;width:20px;text-align:center}
+.payer{padding:12px 12px;border-bottom:1px solid var(--line2)}
+.payer:last-child{border:none}
+.payer-h{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:4px}
+.pay{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;margin-top:6px;background:var(--bg2);border-radius:10px;cursor:pointer;font-size:15px}
+.pay.done{opacity:.45}.pay.done .to{text-decoration:line-through}
+.ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--m2);display:inline-flex;align-items:center;justify-content:center;font-size:12px;margin-inline-end:8px;vertical-align:middle}
+.pay.done .ck{background:var(--g);border-color:var(--g);color:#04281a}
+
+/* history */
+.lb{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.lb:last-child{border:none}
+.lb .rank{width:22px;text-align:center;color:var(--m);font-weight:700}
+.night{padding:12px;border-bottom:1px solid var(--line2)}
+.night:last-child{border:none}
+.night .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--bg2);color:var(--m)}
+.tag.p{background:rgba(61,220,151,.10);color:var(--g)}.tag.n{background:rgba(255,107,129,.10);color:var(--r)}
+.mini{padding:7px 11px;font-size:13px;border-radius:10px}
+
+/* settings */
+.lbl{font-size:13px;color:var(--m);margin:12px 0 6px}
+.lbl:first-of-type{margin-top:0}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills button{padding:9px 14px;font-size:14px;background:var(--bg2);border:1px solid var(--line2)}
+.pills button.on{background:var(--gold);color:#2b1d04;border-color:var(--gold)}
+
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:rgba(7,16,13,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav div{display:flex;width:100%;max-width:460px}
+nav button{flex:1;background:none;border-radius:0;padding:9px 4px 8px;color:var(--m2);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--gold)}
+nav .dot{position:absolute;margin:-2px -18px 0 0;background:var(--r);color:#fff;font-size:10px;border-radius:10px;padding:0 5px;line-height:16px}
+
+/* sheet & toast */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet{background:var(--bg2);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--m2);margin:0 auto 12px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.quick button{padding:10px 0;font-size:14px}
+.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--m)}
+.check input{width:20px;height:20px;accent-color:var(--g)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));background:#1b3329;border:1px solid rgba(61,220,151,.3);border-radius:14px;padding:10px 16px;display:flex;gap:16px;align-items:center;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:15px;font-weight:600;max-width:92%}
+.toast button{background:none;color:var(--sky);padding:4px}
+.log{font-size:13px;color:var(--m);max-height:260px;overflow:auto;line-height:1.8;padding:4px 12px 10px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="top"><div class="brand"><i></i><span id="hdrTitle">קופת ערב קאש</span></div><div class="date" id="hdrDate"></div></div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<!-- TABLE -->
+<section id="tab-table">
+  <div id="players"></div>
+  <div class="card" id="addCard">
+    <div class="add">
+      <input id="newName" class="grow" placeholder="שם שחקן" autocomplete="off" />
+      <button class="pri" onclick="addPlayer()">הוסף</button>
+    </div>
+    <div class="regs" id="regs"></div>
+  </div>
+  <div class="btns" id="tableActions">
+    <button class="wa" onclick="shareStatus()">שלח מצב לקבוצה</button>
+    <button class="ghost" onclick="toggleLog()">יומן כניסות</button>
+  </div>
+  <div id="logWrap" class="list hide" style="margin-top:10px"><div class="sec" style="margin:10px 12px 0"><h2>יומן</h2></div><div id="logBox" class="log"></div></div>
+</section>
+
+<!-- CLOSE -->
+<section id="tab-close" class="hide">
+  <div class="sec" style="margin-top:4px"><h2 id="ratioHint"></h2></div>
+  <div class="list" id="outs"></div>
+  <div id="balance"></div>
+  <div id="adjBox" class="card hide">
+    <h3>מה עושים עם ההפרש?</h3>
+    <div class="seg" id="adjToggle">
+      <button data-a="none" onclick="setAdj('none')">לבדוק שוב</button>
+      <button data-a="prop" onclick="setAdj('prop')">יחסי לערימות</button>
+      <button data-a="equal" onclick="setAdj('equal')">שווה בין כולם</button>
+    </div>
+    <div class="hint" style="margin-top:8px">קודם כדאי לעבור על היומן: כניסה שלא נרשמה או ערימה שנספרה פעמיים. אם לא מוצאים, מחלקים.</div>
+  </div>
+  <div id="results"></div>
+</section>
+
+<!-- HISTORY -->
+<section id="tab-hist" class="hide"><div id="hist"></div></section>
+
+<!-- SETTINGS -->
+<section id="tab-set" class="hide">
+  <div class="sec" style="margin-top:4px"><h2>הגדרות</h2></div>
+  <div class="card">
+    <div class="lbl">כניסה רגילה</div>
+    <div class="pills" id="buyPills"></div>
+    <input id="setBuy" type="number" inputmode="decimal" placeholder="סכום אחר" onchange="saveSettings()" style="margin-top:8px" />
+    <div class="lbl">כמה צ׳יפים שווים ₪1</div>
+    <input id="setRatio" type="number" inputmode="decimal" onchange="saveSettings()" />
+    <div class="hint" style="margin-top:4px">אם 100₪ = 10,000 צ׳יפים, מזינים 100. אם צ׳יפ = שקל, משאירים 1.</div>
+    <div class="lbl">שם הקבוצה (מופיע בהודעות)</div>
+    <input id="setTitle" onchange="saveSettings()" />
+    <label class="check"><input id="setSend" type="checkbox" onchange="saveSettings()" /> לשלוח לקבוצה כל כניסה ברגע שנרשמת</label>
+  </div>
+  <div class="sec"><h2>הערב הנוכחי</h2></div>
+  <div class="card">
+    <button class="dang full" onclick="resetNight()">מחק את הערב הנוכחי בלי לשמור</button>
+  </div>
+  <div class="hint" style="padding:0 4px">הכל נשמר בטלפון הזה גם אם סוגרים את האפליקציה. הסיכום שנשלח לקבוצה בסוף כל ערב הוא התיעוד המשותף של כולם.</div>
+</section>
+</div>
+
+<nav><div>
+  <button data-t="table" class="on" onclick="go('table')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>שולחן</button>
+  <button data-t="close" onclick="go('close')"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 11h1M12 11h0M15.5 11h0M8.5 14.5h1M12 14.5h0M15.5 14.5v3M8.5 17.5h1M12 17.5h0"/></svg>סגירה</button>
+  <button data-t="hist" onclick="go('hist')"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>היסטוריה</button>
+  <button data-t="set" onclick="go('set')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>הגדרות</button>
+</div></nav>
+
+<div id="toast" class="toast hide"></div>
+
+<!-- BUY-IN SHEET -->
+<div id="modal" class="modal hide" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3 id="mTitle"></h3>
+    <input id="mAmt" type="number" inputmode="decimal" placeholder="סכום ₪" />
+    <div class="quick" id="mQuick"></div>
+    <div class="seg" id="mPay">
+      <button data-p="credit" class="on" onclick="setPay('credit')">בהקפה</button>
+      <button data-p="cash" onclick="setPay('cash')">💵 שילם מזומן</button>
+    </div>
+    <div class="btns" style="margin-top:14px">
+      <button id="mRemove" class="dang" onclick="const id=sheetPid;closeSheet();removePlayer(id)">הסר שחקן</button>
+      <button class="pri" style="flex:2" onclick="confirmBuy()">רשום כניסה</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const KEY='poker_cash_night_v1';
+let S=load();
+let curTab='table', sheetPid=null, sheetPay='credit', openNight=null;
+
+function blankNight(){return{id:Date.now(),start:Date.now(),players:[],log:[],adj:'none'}}
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.night){s.history=s.history||[];return s}}catch(e){}
+  return{settings:{buy:100,ratio:1,title:'ערב פוקר',send:false},night:blankNight(),history:[]};
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('השמירה נכשלה: '+e.message)}
+}
+// ask the browser not to evict our data (helps on iPhone home-screen apps)
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+/* ---------- helpers ---------- */
+const ag=x=>Math.round(Number(x)*100);
+const fmt=a=>{const v=a/100;return (Number.isInteger(v)?v.toLocaleString('he-IL'):v.toLocaleString('he-IL',{minimumFractionDigits:2,maximumFractionDigits:2}))+'₪'};
+const sgn=a=>(a>0?'+':a<0?'−':'')+fmt(Math.abs(a));
+const tm=t=>new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+const dt=t=>new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'});
+const dayName=t=>new Date(t).toLocaleDateString('he-IL',{weekday:'long'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=id=>S.night.players.find(p=>p.id===id);
+const totIn=p=>p.buys.reduce((a,b)=>a+b.a,0);
+const cashIn=p=>p.buys.filter(b=>b.pay==='cash').reduce((a,b)=>a+b.a,0);
+const outAg=p=>p.out==null?null:Math.round(p.out*100/(S.settings.ratio||1));
+function log(text){S.night.log.push({t:Date.now(),text})}
+const COLORS=['#e8c37a','#3ddc97','#5cc8ff','#ff8fa3','#b79cff','#ffb36b','#7be0d6','#d7e36b'];
+function avatar(name,size){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;
+  return `<div class="av" style="background:${COLORS[h%COLORS.length]}${size?`;width:${size}px;height:${size}px;font-size:${size*.42}px`:''}">${esc([...name.trim()][0]||'?')}</div>`}
+
+/* ---------- players / buy-ins ---------- */
+function addPlayer(name){
+  const el=document.getElementById('newName');const n=(name||el.value).trim();if(!n)return;
+  if(S.night.players.some(p=>p.name===n)){alert('כבר יש שחקן בשם הזה');return}
+  S.night.players.push({id:Date.now()+Math.random(),name:n,buys:[],out:null});
+  log(`${n} הצטרף`);el.value='';
+  quickBuy(S.night.players[S.night.players.length-1].id);
+}
+function regulars(){
+  const m={};S.history.forEach(h=>h.rows.forEach(r=>m[r.name]=(m[r.name]||0)+1));
+  const here=new Set(S.night.players.map(p=>p.name));
+  return Object.entries(m).filter(([n])=>!here.has(n)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,12);
+}
+function openSheet(pid){
+  sheetPid=pid;const p=P(pid);
+  document.getElementById('mTitle').textContent=`${p.name} · כניסה ${p.buys.length+1}`;
+  document.getElementById('mAmt').value=S.settings.buy;
+  const b=S.settings.buy;
+  document.getElementById('mQuick').innerHTML=[b/2,b,b*2,b*3].map(v=>`<button onclick="document.getElementById('mAmt').value=${v}">${v}₪</button>`).join('');
+  setPay('credit');
+  document.getElementById('mRemove').classList.toggle('hide',p.buys.length>0);
+  document.getElementById('modal').classList.remove('hide');
+}
+function closeSheet(){document.getElementById('modal').classList.add('hide');sheetPid=null}
+function setPay(p){sheetPay=p;document.querySelectorAll('#mPay button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))}
+function addBuy(p,v,pay){
+  p.buys.push({a:v,t:Date.now(),pay});
+  const line=`${p.name} – כניסה ${p.buys.length}: ${fmt(v)}${pay==='cash'?' (מזומן)':''} | סה״כ ${fmt(totIn(p))}`;
+  log(line);save();render();toast(`✓ ${esc(p.name)} +${fmt(v)}`,p.id);
+  if(S.settings.send)share(`🃏 ${tm(Date.now())} ${line}\nבקופה: ${fmt(grandIn())}`);
+}
+function confirmBuy(){
+  const p=P(sheetPid);const v=ag(document.getElementById('mAmt').value);
+  if(!p||!(v>0)){alert('סכום לא תקין');return}
+  const pay=sheetPay;closeSheet();addBuy(p,v,pay);
+}
+function quickBuy(pid){addBuy(P(pid),ag(S.settings.buy),'credit')}
+let toastT=null;
+function toast(html,pid,undoDel){
+  const t=document.getElementById('toast');
+  t.innerHTML=`<span>${html}</span>`+(pid!=null?`<button onclick="undoLast(${pid})">ביטול</button>`:'')+(undoDel?`<button onclick="undoDelete();document.getElementById('toast').classList.add('hide')">בטל מחיקה</button>`:'');
+  t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),5000);
+}
+function undoLast(pid){const p=P(pid);const last=p&&p.buys.pop();if(last)log(`בוטלה כניסה של ${p.name}: ${fmt(last.a)}`);save();render();document.getElementById('toast').classList.add('hide')}
+function delBuy(pid,i){
+  const p=P(pid);const b=p.buys[i];
+  if(!confirm(`למחוק את כניסה ${i+1} של ${p.name} (${fmt(b.a)} ב-${tm(b.t)})?`))return;
+  p.buys.splice(i,1);log(`נמחקה כניסה של ${p.name}: ${fmt(b.a)}`);save();render();
+}
+function removePlayer(pid){
+  const p=P(pid);if(p.buys.length){alert('אפשר להסיר רק שחקן בלי כניסות.');return}
+  S.night.players=S.night.players.filter(x=>x.id!==pid);log(`${p.name} הוסר`);save();render();
+}
+function grandIn(){return S.night.players.reduce((a,p)=>a+totIn(p),0)}
+function grandBuys(){return S.night.players.reduce((a,p)=>a+p.buys.length,0)}
+
+/* ---------- close-out math ---------- */
+function updNet(p){const e=document.getElementById('net-'+p.id);if(!e)return;if(p.out==null){e.textContent='';return}const n=outAg(p)-totIn(p);e.textContent=sgn(n);e.className='net '+(n>0?'pos':n<0?'neg':'mut')}
+function setOut(pid,val){
+  const p=P(pid);p.out=val===''?null:Number(val);
+  if(p.out!=null&&!(p.out>=0))p.out=null;
+  save();updNet(p);renderHeader();renderBalance();renderResults();markMissing();
+}
+function setAdj(a){S.night.adj=a;save();renderClose()}
+function distribute(diff,weights){
+  if(!diff)return weights.map(()=>0);if(!weights.reduce((a,b)=>a+b,0))weights=weights.map(()=>1);const W=weights.reduce((a,b)=>a+b,0);
+  const raw=weights.map(w=>diff*w/W);let res=raw.map(x=>Math.trunc(x));
+  let left=diff-res.reduce((a,b)=>a+b,0);
+  const order=raw.map((x,i)=>[Math.abs(x-res[i]),i]).sort((a,b)=>b[0]-a[0]);
+  for(let k=0;left!==0&&k<order.length*2;k++){const i=order[k%order.length][1];const s=Math.sign(left);res[i]+=s;left-=s}
+  return res;
+}
+function compute(){
+  const ps=S.night.players.filter(p=>p.buys.length||p.out!=null);
+  const allIn=ps.length>0&&ps.every(p=>p.out!=null);
+  const tin=ps.reduce((a,p)=>a+totIn(p),0);
+  const tout=ps.reduce((a,p)=>a+(outAg(p)||0),0);
+  const diff=tout-tin;
+  let adj=ps.map(()=>0);
+  if(allIn&&diff!==0){
+    const u=diff%100===0?100:1;
+    if(S.night.adj==='prop')adj=distribute(-diff/u,ps.map(p=>outAg(p))).map(x=>x*u);
+    if(S.night.adj==='equal')adj=distribute(-diff/u,ps.map(()=>1)).map(x=>x*u);
+  }
+  const rows=ps.map((p,i)=>{const o=(outAg(p)||0)+adj[i];return{name:p.name,in:totIn(p),cash:cashIn(p),out:o,adj:adj[i],net:o-totIn(p),n:p.buys.length}});
+  const balanced=allIn&&rows.reduce((a,r)=>a+r.net,0)===0;
+  return{ps,allIn,tin,tout,diff,rows,balanced};
+}
+/* Settlement: each player's balance = net + cash already paid into the box; the box (cash holder) owes the cash. Greedy largest-first. */
+function settle(rows){
+  const box=rows.reduce((a,r)=>a+(r.cash||0),0);
+  const parts=rows.map(r=>({name:r.name,bal:r.net+(r.cash||0)}));
+  if(box>0)parts.push({name:'💰 הקופה (המזומן)',bal:-box});
+  const cred=parts.filter(x=>x.bal>0).map(x=>({...x})).sort((a,b)=>b.bal-a.bal);
+  const debt=parts.filter(x=>x.bal<0).map(x=>({...x,bal:-x.bal})).sort((a,b)=>b.bal-a.bal);
+  const tr=[];let i=0,j=0;
+  while(i<debt.length&&j<cred.length){
+    const m=Math.min(debt[i].bal,cred[j].bal);
+    if(m>0)tr.push({from:debt[i].name,to:cred[j].name,a:m});
+    debt[i].bal-=m;cred[j].bal-=m;
+    if(debt[i].bal===0)i++;if(cred[j].bal===0)j++;
+  }
+  return{tr,box};
+}
+
+/* ---------- WhatsApp ---------- */
+/* WhatsApp: on phones the system share sheet is the most reliable (works inside home-screen apps too);
+   if it's missing or fails, open WhatsApp directly; as a last resort copy the text. */
+function openWa(text){
+  const url='https://wa.me/?text='+encodeURIComponent(text);
+  const w=window.open(url,'_blank');if(!w)location.href=url;
+}
+function share(text){
+  if(navigator.share){
+    navigator.share({text}).catch(e=>{if(e&&e.name==='AbortError')return;openWa(text)});
+    return;
+  }
+  openWa(text);
+}
+function copy(text){
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast('הועתק ✓')).catch(()=>prompt('העתק:',text));
+}
+function statusText(){
+  const L=[`🃏 ${S.settings.title} – מצב ${tm(Date.now())}`,''];
+  S.night.players.forEach(p=>{if(!p.buys.length)return;
+    L.push(`${p.name}: ${p.buys.length}× = ${fmt(totIn(p))}  (${p.buys.map(b=>fmt(b.a)+(b.pay==='cash'?'💵':'')).join(' + ')})`)});
+  L.push('',`סה״כ ${grandBuys()} כניסות, בקופה ${fmt(grandIn())}`);
+  const r=S.settings.ratio||1;if(r!==1)L.push(`על השולחן אמורים להיות ${(grandIn()/100*r).toLocaleString('he-IL')} צ׳יפים`);
+  return L.join('\n');
+}
+function shareStatus(){share(statusText())}
+function groupTr(tr){const g=[];tr.forEach(t=>{let x=g.find(y=>y.from===t.from);if(!x)g.push(x={from:t.from,sum:0,list:[]});x.sum+=t.a;x.list.push(t)});return g}
+function trLines(tr){const L=[];if(!tr.length)L.push('אין העברות');groupTr(tr).forEach(g=>{L.push(`${g.from} משלם ${fmt(g.sum)}:`);g.list.forEach(t=>L.push(`   ➜ ל${t.to} ${fmt(t.a)}`))});return L}
+function resultText(c,st){
+  const L=[`🏁 *${S.settings.title}*`,`${dayName(S.night.start)} ${dt(S.night.start)} · ${c.rows.length} שחקנים · קופה ${fmt(c.tin)}`,'','*תוצאות*'];
+  [...c.rows].sort((a,b)=>b.net-a.net).forEach((r,i)=>L.push(`${r.net>0?'🟢':r.net<0?'🔴':'⚪'} ${r.name}: *${sgn(r.net)}*  (${r.n===1?"כניסה אחת":r.n+" כניסות"} · נכנס ${fmt(r.in)} · יצא ${fmt(r.out)})`));
+  if(c.diff!==0)L.push(`⚠️ הפרש בספירה: ${sgn(c.diff)}${S.night.adj==='prop'?' – חולק יחסית לערימות':S.night.adj==='equal'?' – חולק שווה':''}`);
+  L.push('','💸 *מי משלם למי*',...trLines(st.tr));
+  return L.join('\n');
+}
+
+
+
+/* ---------- night lifecycle ---------- */
+function closeNight(){
+  const c=compute();
+  if(!c.ps.length){alert('אין נתונים לשמור');return}
+  if(!c.balanced&&!confirm('הספירה לא מאוזנת או שחסרים סכומי יציאה. לשמור בכל זאת?'))return;
+  if(c.balanced&&!confirm('לשמור את הערב בהיסטוריה ולפתוח ערב חדש?'))return;
+  S.history.unshift({id:S.night.id,date:S.night.start,diff:c.allIn?c.diff:null,rows:c.rows.map(r=>({name:r.name,in:r.in,out:r.out,net:r.net})),transfers:c.balanced?settle(c.rows).tr:[]});
+  S.night=blankNight();save();go('hist');toast('הערב נשמר בהיסטוריה ✓');
+}
+function resetNight(){if(!confirm('למחוק את כל נתוני הערב הנוכחי?'))return;S.night=blankNight();save();go('table')}
+/* Deleted nights go to a trash that is saved on the phone, so a deletion can be undone even after reopening the app. */
+function toTrash(nights,label){S.trash=S.trash||[];S.trash.push({at:Date.now(),label,nights});if(S.trash.length>20)S.trash.shift()}
+function undoDelete(){
+  const t=(S.trash||[]).pop();if(!t)return;
+  const have=new Set(S.history.map(h=>h.id));
+  t.nights.forEach(n=>{if(!have.has(n.id))S.history.push(n)});
+  S.history.sort((a,b)=>b.date-a.date);save();renderHist();renderHeader();toast(`שוחזר: ${t.label} ✓`);
+}
+function delHist(id){
+  const h=S.history.find(x=>x.id===id);if(!confirm(`למחוק את ערב ${dt(h.date)} מההיסטוריה?`))return;
+  toTrash([h],`ערב ${dt(h.date)}`);S.history=S.history.filter(x=>x.id!==id);openNight=null;save();renderHist();renderHeader();
+  toast(`ערב ${dt(h.date)} נמחק`,null,true);
+}
+function clearHistory(){
+  if(!S.history.length)return;
+  if(!confirm(`למחוק את כל ההיסטוריה (${S.history.length} ערבים)?\nאפשר לשחזר אחר כך עם "בטל מחיקה".`))return;
+  toTrash(S.history.slice(),`${S.history.length} ערבים`);
+  S.history=[];save();renderHist();renderHeader();toast('ההיסטוריה נמחקה',null,true);
+}
+function shareHist(id){
+  const h=S.history.find(x=>x.id===id);
+  const pot=h.rows.reduce((a,r)=>a+r.in,0);
+  const L=[`🏁 *${S.settings.title}*`,`${dayName(h.date)} ${dt(h.date)} · ${h.rows.length} שחקנים · קופה ${fmt(pot)}`,'','*תוצאות*'];
+  [...h.rows].sort((a,b)=>b.net-a.net).forEach(r=>L.push(`${r.net>0?'🟢':r.net<0?'🔴':'⚪'} ${r.name}: *${sgn(r.net)}*  (נכנס ${fmt(r.in)} · יצא ${fmt(r.out)})`));
+  L.push('','💸 *מי משלם למי*',...trLines(h.transfers||[]));
+  share(L.join('\n'));
+}
+function leaderboard(){
+  const m={};S.history.forEach(h=>h.rows.forEach(r=>{m[r.name]=m[r.name]||{net:0,n:0,w:0};m[r.name].net+=r.net;m[r.name].n++;if(r.net>0)m[r.name].w++}));
+  return Object.entries(m).sort((a,b)=>b[1].net-a[1].net);
+}
+function leaderText(){
+  const ds=S.history.map(h=>h.date);
+  return[`🏆 *${S.settings.title} – טבלה מצטברת*`,`${S.history.length} ערבים · ${dt(Math.min(...ds))} עד ${dt(Math.max(...ds))}`,'',...leaderboard().map(([n,v],i)=>`${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${n}: *${sgn(v.net)}* (${v.n} ערבים)`)].join('\n');
+}
+
+/* ---------- render ---------- */
+function go(t){curTab=t;['table','close','hist','set'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hide',x!==t));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();scrollTo(0,0)}
+function stat(label,val,cls){return `<div class="stat ${cls||''}"><span>${label}</span><b>${val}</b></div>`}
+function renderHeader(){
+  document.getElementById('hdrTitle').textContent=S.settings.title;
+  document.getElementById('hdrDate').textContent=`${dayName(S.night.start)} · ${dt(S.night.start)}`;
+  const el=document.getElementById('stats');
+  if(curTab==='close'){
+    const c=compute();const left=c.ps.filter(p=>p.out==null).length;
+    const d=left?'…':c.diff===0?'✓ 0':sgn(c.diff);
+    el.innerHTML=stat('נכנס',fmt(c.tin))+stat(left?`נספר · חסרים ${left}`:'נספר',fmt(c.tout))+
+      `<div class="stat ${!left&&c.diff===0?'hl':''}"><span>הפרש</span><b class="${!left?(c.diff===0?'pos':'neg'):''}">${d}</b></div>`;
+  }else if(curTab==='hist'){
+    const lb=leaderboard();
+    el.innerHTML=stat('ערבים',S.history.length)+stat('שחקנים',lb.length)+stat('מוביל',lb.length?esc(lb[0][0]):'—','hl');
+  }else el.innerHTML=stat('שחקנים',S.night.players.length)+stat('כניסות',grandBuys())+stat('בקופה',fmt(grandIn()),'hl');
+  // badge on "close" tab while counts are missing
+}
+function renderTable(){
+  const el=document.getElementById('players');const ps=S.night.players;
+  if(!ps.length){
+    el.innerHTML=`<div class="card empty"><div class="big">🃏</div><h3 style="margin-bottom:4px">ערב חדש</h3><div class="hint">מוסיפים שחקנים, וכל שחקן מקבל כניסה ראשונה של ${S.settings.buy}₪ אוטומטית.</div></div>`;
+  }else el.innerHTML=`<div class="list">`+ps.map(p=>`
+    <div class="pl">
+      <div class="row">
+        ${avatar(p.name)}
+        <div class="grow"><div class="pl-name">${esc(p.name)}</div>
+          <div class="pl-meta">${p.buys.length?`${p.buys.length===1?"כניסה אחת":p.buys.length+" כניסות"} · ${tm(p.buys[p.buys.length-1].t)}${cashIn(p)?` · 💵 ${fmt(cashIn(p))}`:''}`:'עוד לא נכנס'}</div></div>
+        <div class="tot">${fmt(totIn(p))}</div>
+        <button class="buy" onclick="quickBuy(${p.id})">+${S.settings.buy}</button>
+        <button class="more" onclick="openSheet(${p.id})" aria-label="עוד">⋯</button>
+      </div>
+      ${p.buys.length>1?`<div class="chips">${p.buys.map((b,i)=>`<span class="chip ${b.pay==='cash'?'cash':''}" onclick="delBuy(${p.id},${i})">${fmt(b.a)} · ${tm(b.t)}</span>`).join('')}</div>`:''}
+    </div>`).join('')+`</div><div class="hint" style="text-align:center;margin:6px 0 10px">לחיצה על כניסה מוחקת אותה · ⋯ לסכום אחר או מזומן</div>`;
+  const regs=regulars();
+  document.getElementById('regs').innerHTML=regs.length?regs.map(n=>`<button class="reg" onclick='addPlayer(${JSON.stringify(n).replace(/'/g,"&#39;")})'>${esc(n)}</button>`).join(''):'';
+  document.getElementById('regs').classList.toggle('hide',!regs.length);
+  document.getElementById('tableActions').classList.toggle('hide',!ps.length);
+  document.getElementById('logBox').innerHTML=S.night.log.length?S.night.log.slice().reverse().map(l=>`<div>${tm(l.t)} · ${esc(l.text)}</div>`).join(''):'היומן ריק';
+}
+function toggleLog(){document.getElementById('logWrap').classList.toggle('hide')}
+function renderClose(){
+  const r=S.settings.ratio||1;
+  document.getElementById('ratioHint').textContent=r===1?'כמה יש לכל שחקן בסוף (₪)':`כמה צ׳יפים יש לכל שחקן בסוף (${r} = ₪1)`;
+  const ps=S.night.players.filter(p=>p.buys.length);
+  document.getElementById('outs').innerHTML=ps.length?ps.map(p=>`
+    <div class="orow">
+      ${avatar(p.name,34)}
+      <div class="grow"><div class="pl-name" style="font-size:15px">${esc(p.name)}</div><div class="pl-meta">נכנס ${fmt(totIn(p))}</div></div>
+      <span class="net" id="net-${p.id}"></span>
+      <button class="zero" onclick="const i=this.nextElementSibling;i.value=0;setOut(${p.id},'0')">0</button>
+      <input data-pid="${p.id}" type="number" inputmode="decimal" placeholder="${r===1?'₪':'צ׳יפים'}" value="${p.out??''}" oninput="setOut(${p.id},this.value)" />
+    </div>`).join(''):'<div class="empty mut">אין עדיין כניסות בערב הזה.</div>';
+  ps.forEach(updNet);
+  document.querySelectorAll('#adjToggle button').forEach(b=>b.classList.toggle('on',b.dataset.a===S.night.adj));
+  renderBalance();renderResults();markMissing();
+}
+function markMissing(){document.querySelectorAll('#outs input').forEach(i=>i.classList.toggle('missing',i.value===''))}
+function renderBalance(){
+  const c=compute();const el=document.getElementById('balance');
+  const missing=c.ps.filter(p=>p.out==null).length;
+  let h='';
+  if(!c.ps.length)h='';
+  else if(!c.allIn)h=`<div class="banner wait">חסרים עוד ${missing} שחקנים לספירה<small>ההתחשבנות תופיע כשכולם יוזנו</small></div>`;
+  else if(c.diff===0)h=`<div class="banner ok">✅ הקופה מאוזנת<small>נכנס ${fmt(c.tin)}, נספר ${fmt(c.tout)}</small></div>`;
+  else if(c.balanced)h=`<div class="banner ok">✅ ההפרש (${sgn(c.diff)}) חולק ${S.night.adj==='prop'?'יחסית לערימות':'שווה בין כולם'}</div>`;
+  else h=`<div class="banner bad">⚠️ ${c.diff<0?`חסר ${fmt(-c.diff)}`:`עודף ${fmt(c.diff)}`} בספירה<small>${c.diff<0?'נספר פחות ממה שנכנס. בדקו: ערימה שלא נספרה, שחקן שהלך עם צ׳יפים, צ׳יפים על הרצפה, או כניסה שנרשמה פעמיים.':'נספר יותר ממה שנכנס. הכי נפוץ: כניסה שלא נרשמה, או ערימה שנספרה פעמיים.'}</small></div>`;
+  el.innerHTML=h;
+  document.getElementById('adjBox').classList.toggle('hide',!(c.allIn&&c.diff!==0));
+}
+const trKey=t=>t.from+'>'+t.to+'>'+t.a;
+function togglePaid(k){S.night.paid=S.night.paid||{};S.night.paid[k]=!S.night.paid[k];save();renderResults()}
+function renderResults(){
+  const c=compute();const el=document.getElementById('results');
+  if(!c.balanced){el.innerHTML='';return}
+  const st=settle(c.rows);
+  window._res=resultText(c,st);
+  const sorted=[...c.rows].sort((a,b)=>b.net-a.net);
+  const paid=S.night.paid||{};const nPaid=st.tr.filter(t=>paid[trKey(t)]).length;
+  el.innerHTML=`
+  <div class="sec"><h2>תוצאות</h2></div>
+  <div class="list">${sorted.map((r,i)=>`<div class="res"><span class="medal">${i===0&&r.net>0?'🏆':''}</span>${avatar(r.name,32)}
+     <div class="grow"><div class="pl-name" style="font-size:15px">${esc(r.name)}</div><div class="sub">נכנס ${fmt(r.in)} · יצא ${fmt(r.out)}${r.adj?` (${sgn(r.adj)})`:''}</div></div>
+     <div class="n ${r.net>0?'pos':r.net<0?'neg':'mut'}">${sgn(r.net)}</div></div>`).join('')}</div>
+  <div class="sec"><h2>מי משלם למי</h2>${st.tr.length?`<span class="hint">${nPaid}/${st.tr.length} שולמו</span>`:''}</div>
+  <div class="list">
+    ${st.box?`<div class="hint" style="padding:10px 12px 0">מי שמחזיק את המזומן (${fmt(st.box)}) משלם מתוכו לפי השורות של "הקופה".</div>`:''}
+    ${st.tr.length?groupTr(st.tr).map(g=>`<div class="payer"><div class="payer-h"><span>${esc(g.from)} משלם</span><span class="neg">${fmt(g.sum)}</span></div>
+      ${g.list.map(t=>{const k=trKey(t),d=paid[k];return `<div class="pay ${d?'done':''}" onclick='togglePaid(${JSON.stringify(k).replace(/'/g,"&#39;")})'><span><span class="ck">${d?'✓':''}</span><span class="to">ל${esc(t.to)}</span></span><b>${fmt(t.a)}</b></div>`}).join('')}</div>`).join(''):'<div class="empty mut">אין העברות</div>'}
+  </div>
+  <div class="hint" style="text-align:center;margin:6px 0">לחיצה על העברה מסמנת שהיא שולמה</div>
+  <div class="btns"><button class="wa" style="flex:2" onclick="share(window._res)">שלח סיכום לקבוצה</button><button class="ghost" onclick="copy(window._res)">העתק</button></div>
+  <button class="gold full" style="margin-top:10px" onclick="closeNight()">🏁 סיים ערב ושמור בהיסטוריה</button>`;
+}
+function toggleNight(id){openNight=openNight===id?null:id;renderHist()}
+function dangerZone(){
+  const t=(S.trash||[]);const last=t[t.length-1];
+  return `<div class="sec" style="margin-top:34px"><h2>מחיקה ושחזור</h2></div>
+    <div class="card">
+      <div class="btns" style="margin-top:0">
+        <button class="dang" onclick="clearHistory()" ${S.history.length?'':'disabled style="opacity:.4"'}>מחק את כל ההיסטוריה</button>
+        <button class="ghost" onclick="undoDelete()" ${last?'':'disabled style="opacity:.4"'}>↶ בטל מחיקה</button>
+      </div>
+      <div class="hint" style="margin-top:8px">${last?`אחרון שנמחק: ${esc(last.label)} (${dt(last.at)} ${tm(last.at)}). אפשר לשחזר גם אחרי שסוגרים את האפליקציה.`:'מחיקות נשמרות כאן, וכל מחיקה אפשר לבטל.'}</div>
+    </div>`;
+}
+function renderHist(){
+  const el=document.getElementById('hist');
+  if(!S.history.length){el.innerHTML=`<div class="card empty"><div class="big">🏆</div><h3 style="margin-bottom:4px">עוד אין ערבים שמורים</h3><div class="hint">בסוף ערב, בלשונית סגירה, לוחצים "סיים ערב ושמור".</div></div>`+dangerZone();return}
+  const lb=leaderboard();
+  el.innerHTML=`<div class="sec" style="margin-top:4px"><h2>טבלה מצטברת</h2></div>
+    <div class="list">${lb.map(([n,v],i)=>`<div class="lb"><span class="rank">${['🥇','🥈','🥉'][i]||i+1}</span>${avatar(n,32)}
+      <div class="grow"><div class="pl-name" style="font-size:15px">${esc(n)}</div><div class="pl-meta">${v.n} ערבים · ${v.w} ברווח</div></div>
+      <b class="${v.net>0?'pos':v.net<0?'neg':'mut'}">${sgn(v.net)}</b></div>`).join('')}</div>
+    <button class="wa full" style="margin-top:10px" onclick="share(leaderText())">שלח טבלה לקבוצה</button>
+    <div class="sec"><h2>ערבים (${S.history.length})</h2><span class="hint">לחיצה על ערב לפרטים</span></div>
+    <div class="list">${S.history.map(h=>{const s=[...h.rows].sort((a,b)=>b.net-a.net);const pot=h.rows.reduce((a,r)=>a+r.in,0);const op=openNight===h.id;return `<div class="night">
+      <div class="row" onclick="toggleNight(${h.id})" style="cursor:pointer"><div class="grow"><div class="pl-name" style="font-size:15px">${dayName(h.date)} ${dt(h.date)}</div><div class="pl-meta">${h.rows.length} שחקנים · קופה ${fmt(pot)}${h.diff?` · <span class="neg">הפרש ${sgn(h.diff)}</span>`:''}</div></div>
+      <button class="mini wa" onclick="event.stopPropagation();shareHist(${h.id})">שלח לקבוצה</button><span class="mut" style="width:16px;text-align:center">${op?'▴':'▾'}</span></div>
+      <div class="tags">${s.map(r=>`<span class="tag ${r.net>0?'p':r.net<0?'n':''}">${esc(r.name)} ${sgn(r.net)}</span>`).join('')}</div>
+      ${op?`<div style="margin-top:10px;font-size:14px;line-height:1.8;white-space:pre-line;color:var(--m)">${esc(trLines(h.transfers||[]).join('\n'))}</div>
+        <div style="text-align:left;margin-top:12px"><button class="mini dang" onclick="delHist(${h.id})">מחק ערב זה</button></div>`:''}
+      </div>`}).join('')}</div>`+dangerZone();
+}
+function renderSet(){
+  const b=S.settings.buy;
+  document.getElementById('buyPills').innerHTML=[50,100,200,300,500].map(v=>`<button class="${v===b?'on':''}" onclick="S.settings.buy=${v};save();renderSet()">${v}₪</button>`).join('');
+  document.getElementById('setBuy').value=[50,100,200,300,500].includes(b)?'':b;
+  document.getElementById('setRatio').value=S.settings.ratio;
+  document.getElementById('setTitle').value=S.settings.title;
+  document.getElementById('setSend').checked=!!S.settings.send;
+  renderHeader();
+}
+function saveSettings(){
+  const b=Number(document.getElementById('setBuy').value),r=Number(document.getElementById('setRatio').value);
+  if(b>0)S.settings.buy=b;if(r>0)S.settings.ratio=r;
+  S.settings.title=document.getElementById('setTitle').value.trim()||'ערב פוקר';
+  S.settings.send=document.getElementById('setSend').checked;save();renderSet();
+}
+function render(){renderHeader();if(curTab==='table')renderTable();if(curTab==='close')renderClose();if(curTab==='hist')renderHist();if(curTab==='set')renderSet()}
+document.getElementById('newName').addEventListener('keydown',e=>{if(e.key==='Enter')addPlayer()});
+document.getElementById('mAmt').addEventListener('keydown',e=>{if(e.key==='Enter')confirmBuy()});
+render();
+</script>
+</body>
+</html>
