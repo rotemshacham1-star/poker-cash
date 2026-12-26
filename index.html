@@ -230,6 +230,15 @@ nav .dot{position:absolute;margin:-2px -18px 0 0;background:var(--r);color:#fff;
 </div></nav>
 
 <div id="toast" class="toast hide"></div>
+<!-- in-page dialog: native confirm()/alert() are blocked in some iPhone previews and in-app browsers -->
+<div id="dlg" class="modal hide" style="align-items:center;padding:20px">
+  <div class="sheet" style="border-radius:20px;max-width:380px;padding:20px 16px 16px">
+    <div id="dlgMsg" style="font-size:16px;line-height:1.6;white-space:pre-line;margin-bottom:6px"></div>
+    <textarea id="dlgText" class="hide" readonly style="margin-top:8px;direction:rtl"></textarea>
+    <div class="btns" style="margin-top:14px"><button id="dlgNo" class="ghost">ביטול</button><button id="dlgOk" class="pri">אישור</button></div>
+  </div>
+</div>
+<div id="storeWarn" class="hide" style="position:fixed;top:0;left:0;right:0;z-index:60;background:#5c1e2a;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;font-size:14px;line-height:1.5;text-align:center">⚠️ כאן אי אפשר לשמור נתונים (כנראה תצוגה מקדימה של קובץ או דפדפן בתוך אפליקציה). פתחו את הקישור בספארי או בכרום.</div>
 
 <!-- BUY-IN SHEET -->
 <div id="modal" class="modal hide" onclick="if(event.target===this)closeSheet()">
@@ -261,10 +270,28 @@ function load(){
   return{settings:{buy:100,ratio:1,title:'ערב פוקר',send:false},night:blankNight(),history:[]};
 }
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('השמירה נכשלה: '+e.message)}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){document.getElementById('storeWarn').classList.remove('hide')}
 }
 // ask the browser not to evict our data (helps on iPhone home-screen apps)
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+/* ---------- in-page dialogs ---------- */
+function dialog(msg,{ok='אישור',cancel='ביטול',danger=false,text=null}={}){
+  return new Promise(res=>{
+    const d=document.getElementById('dlg'),o=document.getElementById('dlgOk'),n=document.getElementById('dlgNo'),t=document.getElementById('dlgText');
+    document.getElementById('dlgMsg').textContent=msg;
+    o.textContent=ok;o.className=danger?'dang':'pri';
+    n.textContent=cancel||'';n.classList.toggle('hide',!cancel);
+    t.classList.toggle('hide',text==null);if(text!=null){t.value=text;setTimeout(()=>{t.focus();t.select()},50)}
+    const done=v=>{d.classList.add('hide');o.onclick=n.onclick=null;res(v)};
+    o.onclick=()=>done(true);n.onclick=()=>done(false);
+    d.classList.remove('hide');
+  });
+}
+const ask=(msg,ok,danger)=>dialog(msg,{ok:ok||'אישור',danger});
+const note=msg=>dialog(msg,{ok:'הבנתי',cancel:null});
+// storage check (fails in some previews / private modes)
+(function(){try{localStorage.setItem('__t','1');if(localStorage.getItem('__t')!=='1')throw 0;localStorage.removeItem('__t')}catch(e){document.getElementById('storeWarn').classList.remove('hide')}})();
 
 /* ---------- helpers ---------- */
 const ag=x=>Math.round(Number(x)*100);
@@ -286,7 +313,7 @@ function avatar(name,size){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>
 /* ---------- players / buy-ins ---------- */
 function addPlayer(name){
   const el=document.getElementById('newName');const n=(name||el.value).trim();if(!n)return;
-  if(S.night.players.some(p=>p.name===n)){alert('כבר יש שחקן בשם הזה');return}
+  if(S.night.players.some(p=>p.name===n)){note('כבר יש שחקן בשם הזה');return}
   S.night.players.push({id:Date.now()+Math.random(),name:n,buys:[],out:null});
   log(`${n} הצטרף`);el.value='';
   quickBuy(S.night.players[S.night.players.length-1].id);
@@ -316,7 +343,7 @@ function addBuy(p,v,pay){
 }
 function confirmBuy(){
   const p=P(sheetPid);const v=ag(document.getElementById('mAmt').value);
-  if(!p||!(v>0)){alert('סכום לא תקין');return}
+  if(!p||!(v>0)){note('סכום לא תקין');return}
   const pay=sheetPay;closeSheet();addBuy(p,v,pay);
 }
 function quickBuy(pid){addBuy(P(pid),ag(S.settings.buy),'credit')}
@@ -327,13 +354,13 @@ function toast(html,pid,undoDel){
   t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),5000);
 }
 function undoLast(pid){const p=P(pid);const last=p&&p.buys.pop();if(last)log(`בוטלה כניסה של ${p.name}: ${fmt(last.a)}`);save();render();document.getElementById('toast').classList.add('hide')}
-function delBuy(pid,i){
+async function delBuy(pid,i){
   const p=P(pid);const b=p.buys[i];
-  if(!confirm(`למחוק את כניסה ${i+1} של ${p.name} (${fmt(b.a)} ב-${tm(b.t)})?`))return;
+  if(!await ask(`למחוק את כניסה ${i+1} של ${p.name} (${fmt(b.a)} ב-${tm(b.t)})?`,'מחק','danger'))return;
   p.buys.splice(i,1);log(`נמחקה כניסה של ${p.name}: ${fmt(b.a)}`);save();render();
 }
 function removePlayer(pid){
-  const p=P(pid);if(p.buys.length){alert('אפשר להסיר רק שחקן בלי כניסות.');return}
+  const p=P(pid);if(p.buys.length){note('אפשר להסיר רק שחקן בלי כניסות.');return}
   S.night.players=S.night.players.filter(x=>x.id!==pid);log(`${p.name} הוסר`);save();render();
 }
 function grandIn(){return S.night.players.reduce((a,p)=>a+totIn(p),0)}
@@ -403,7 +430,7 @@ function share(text){
   openWa(text);
 }
 function copy(text){
-  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast('הועתק ✓')).catch(()=>prompt('העתק:',text));
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast('הועתק ✓')).catch(()=>dialog('סמנו והעתיקו:',{ok:'סגור',cancel:null,text}));
 }
 function statusText(){
   const L=[`🃏 ${S.settings.title} – מצב ${tm(Date.now())}`,''];
@@ -427,15 +454,15 @@ function resultText(c,st){
 
 
 /* ---------- night lifecycle ---------- */
-function closeNight(){
+async function closeNight(){
   const c=compute();
-  if(!c.ps.length){alert('אין נתונים לשמור');return}
-  if(!c.balanced&&!confirm('הספירה לא מאוזנת או שחסרים סכומי יציאה. לשמור בכל זאת?'))return;
-  if(c.balanced&&!confirm('לשמור את הערב בהיסטוריה ולפתוח ערב חדש?'))return;
+  if(!c.ps.length){note('אין נתונים לשמור');return}
+  if(!c.balanced&&!await ask('הספירה לא מאוזנת או שחסרים סכומי יציאה. לשמור בכל זאת?','שמור בכל זאת'))return;
+  if(c.balanced&&!await ask('לשמור את הערב בהיסטוריה ולפתוח ערב חדש?','שמור'))return;
   S.history.unshift({id:S.night.id,date:S.night.start,diff:c.allIn?c.diff:null,rows:c.rows.map(r=>({name:r.name,in:r.in,out:r.out,net:r.net})),transfers:c.balanced?settle(c.rows).tr:[]});
   S.night=blankNight();save();go('hist');toast('הערב נשמר בהיסטוריה ✓');
 }
-function resetNight(){if(!confirm('למחוק את כל נתוני הערב הנוכחי?'))return;S.night=blankNight();save();go('table')}
+async function resetNight(){if(!await ask('למחוק את כל נתוני הערב הנוכחי?','מחק',true))return;S.night=blankNight();save();go('table')}
 /* Deleted nights go to a trash that is saved on the phone, so a deletion can be undone even after reopening the app. */
 function toTrash(nights,label){S.trash=S.trash||[];S.trash.push({at:Date.now(),label,nights});if(S.trash.length>20)S.trash.shift()}
 function undoDelete(){
@@ -444,14 +471,14 @@ function undoDelete(){
   t.nights.forEach(n=>{if(!have.has(n.id))S.history.push(n)});
   S.history.sort((a,b)=>b.date-a.date);save();renderHist();renderHeader();toast(`שוחזר: ${t.label} ✓`);
 }
-function delHist(id){
-  const h=S.history.find(x=>x.id===id);if(!confirm(`למחוק את ערב ${dt(h.date)} מההיסטוריה?`))return;
+async function delHist(id){
+  const h=S.history.find(x=>x.id===id);if(!await ask(`למחוק את ערב ${dt(h.date)} מההיסטוריה?`,'מחק',true))return;
   toTrash([h],`ערב ${dt(h.date)}`);S.history=S.history.filter(x=>x.id!==id);openNight=null;save();renderHist();renderHeader();
   toast(`ערב ${dt(h.date)} נמחק`,null,true);
 }
-function clearHistory(){
+async function clearHistory(){
   if(!S.history.length)return;
-  if(!confirm(`למחוק את כל ההיסטוריה (${S.history.length} ערבים)?\nאפשר לשחזר אחר כך עם "בטל מחיקה".`))return;
+  if(!await ask(`למחוק את כל ההיסטוריה (${S.history.length} ערבים)?\nאפשר לשחזר אחר כך עם "בטל מחיקה".`,'מחק הכל',true))return;
   toTrash(S.history.slice(),`${S.history.length} ערבים`);
   S.history=[];save();renderHist();renderHeader();toast('ההיסטוריה נמחקה',null,true);
 }
